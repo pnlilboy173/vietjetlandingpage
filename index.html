@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vietnam Airlines – Đặt vé máy bay & tour du lịch (bản demo)</title>
+  <meta name="description" content="Đặt vé máy bay và tour du lịch trọn gói giá tốt, nhanh chóng, minh bạch. Website demo phục vụ học tập.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Hero + khung tìm kiếm -->
+    <section class="hero">
+      <svg class="hero__plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.6c.8 0 1.5-.6 1.5-1.3S21.8 10 21 10h-5.5L10 3H8l3 7H5.5L3.5 7.5H2l1.2 4.2L2 16h1.5l2-2.6H11l-3 7.1h2l5.5-7.1H21z"/></svg>
+      <div class="container hero__inner">
+        <span class="eyebrow">Khám phá thế giới cùng chúng tôi</span>
+        <h1>Bay cùng Vietnam Airlines – Chạm tới mọi hành trình</h1>
+        <p class="hero__lead">Đặt vé máy bay và tour du lịch trọn gói giá tốt, nhanh chóng, minh bạch.</p>
+      </div>
+    </section>
+
+    <div class="container search-wrap">
+      <div class="search-box">
+        <div class="search-box__tabs" role="tablist" aria-label="Loại tìm kiếm">
+          <button type="button" class="search-box__tab" role="tab" id="tab-flight" aria-selected="true" aria-controls="panel-flight">✈ Vé máy bay</button>
+          <button type="button" class="search-box__tab" role="tab" id="tab-tour" aria-selected="false" aria-controls="panel-tour" tabindex="-1">🏝 Tour du lịch</button>
+        </div>
+        <div id="panel-flight" role="tabpanel" aria-labelledby="tab-flight"></div>
+        <div id="panel-tour" role="tabpanel" aria-labelledby="tab-tour" hidden>
+          <form class="search-tour" id="tour-search" action="tours.html">
+            <div class="field">
+              <label class="field__label" for="tour-q">Bạn muốn đi đâu?</label>
+              <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <input class="input" id="tour-q" name="q" type="search" placeholder="Ví dụ: Đà Nẵng, Phú Quốc, Hàn Quốc..."></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Tìm tour</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lợi ích -->
+    <section class="section benefits-section" aria-label="Lợi ích khi đặt">
+      <div class="container">
+        <ul class="benefits" id="benefits"></ul>
+      </div>
+    </section>
+
+    <!-- Tour nổi bật -->
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="eyebrow">Tour nổi bật</span>
+            <h2>Hành trình được yêu thích nhất</h2>
+          </div>
+          <a class="btn btn-outline" href="tours.html">Xem tất cả tour →</a>
+        </div>
+        <div class="tour-grid tour-grid--4" id="featured-tours"></div>
+      </div>
+    </section>
+
+    <!-- Hãng hàng không -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Đối tác</span>
+          <h2>Các hãng hàng không</h2>
+          <p>Chọn hãng bay để xem chuyến bay đang mở bán</p>
+        </div>
+        <div class="airline-grid" id="airline-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

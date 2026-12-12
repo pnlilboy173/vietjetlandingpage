@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tour du lịch trọn gói | Vietnam Airlines (bản demo)</title>
+  <meta name="description" content="Tour du lịch trọn gói trong nước và quốc tế: vé máy bay, khách sạn, hướng dẫn viên trong một lần đặt. Website demo phục vụ học tập.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tours">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Banner + ô tìm từ khoá -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Tour du lịch trọn gói</h1>
+        <p>Vé máy bay + khách sạn + hướng dẫn viên trong một lần đặt</p>
+        <form class="banner-search" id="tour-search" role="search">
+          <label class="sr-only" for="tour-q">Tìm tour theo tên hoặc điểm đến</label>
+          <div class="input-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="input" id="tour-q" type="search" placeholder="Tìm theo tên tour, điểm đến... (VD: da nang)">
+          </div>
+          <button type="submit" class="btn btn-primary">Tìm</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="listing">
+        <aside class="filters" id="filters" aria-label="Bộ lọc tour" tabindex="-1">
+          <div class="filters__head">
+            <h2>Bộ lọc</h2>
+            <div>
+              <button type="button" class="link-btn" id="clear-filters">Xoá lọc</button>
+              <button type="button" class="icon-btn filters__close" id="close-filters" aria-label="Đóng bộ lọc"></button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group__head" aria-expanded="true" aria-controls="fg-sort">Sắp xếp theo giá<span class="chev"></span></button>
+            <div class="filter-group__body" id="fg-sort">
+              <label class="check"><input type="radio" name="sort" value="price_asc"> <span class="check__text">Giá tăng dần</span></label>
+              <label class="check"><input type="radio" name="sort" value="price_desc"> <span class="check__text">Giá giảm dần</span></label>
+              <label class="check"><input type="radio" name="sort" value="rating"> <span class="check__text">Đánh giá cao nhất</span></label>
+              <label class="check"><input type="radio" name="sort" value="duration"> <span class="check__text">Số ngày ít nhất</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group__head" aria-expanded="true" aria-controls="fg-airlines">Hãng hàng không<span class="chev"></span></button>
+            <div class="filter-group__body" id="fg-airlines"></div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group__head" aria-expanded="true" aria-controls="fg-time">Thời gian cất cánh<span class="chev"></span></button>
+            <div class="filter-group__body" id="fg-time"><div class="time-chips" id="time-chips"></div></div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group__head" aria-expanded="true" aria-controls="fg-dest">Điểm đến<span class="chev"></span></button>
+            <div class="filter-group__body" id="fg-dest">
+              <label class="check"><input type="radio" name="dest" value=""> <span class="check__text">Tất cả</span></label>
+              <label class="check"><input type="radio" name="dest" value="domestic"> <span class="check__text">Trong nước</span><span class="check__meta" data-count="domestic"></span></label>
+              <label class="check"><input type="radio" name="dest" value="international"> <span class="check__text">Nước ngoài</span><span class="check__meta" data-count="international"></span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group__head" aria-expanded="true" aria-controls="fg-days">Số ngày<span class="chev"></span></button>
+            <div class="filter-group__body" id="fg-days">
+              <label class="check"><input type="checkbox" name="days" value="2-3"> <span class="check__text">2 – 3 ngày</span></label>
+              <label class="check"><input type="checkbox" name="days" value="4-5"> <span class="check__text">4 – 5 ngày</span></label>
+              <label class="check"><input type="checkbox" name="days" value="6+"> <span class="check__text">6 ngày trở lên</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group__head" aria-expanded="true" aria-controls="fg-price">Khoảng giá<span class="chev"></span></button>
+            <div class="filter-group__body" id="fg-price"></div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block filters__apply" id="apply-filters">Xem kết quả</button>
+        </aside>
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+        <section class="results" aria-label="Danh sách tour">
+          <div class="results-bar">
+            <h2 class="results-bar__title" id="results-title"></h2>
+            <div class="results-bar__tools">
+              <button type="button" class="btn btn-outline btn-sm filter-open-btn" id="open-filters" aria-controls="filters" aria-expanded="false"></button>
+              <label class="sr-only" for="sort-select">Sắp xếp</label>
+              <select class="select" id="sort-select">
+                <option value="price_asc">Sắp xếp: Giá tăng dần</option>
+                <option value="price_desc">Sắp xếp: Giá giảm dần</option>
+                <option value="rating">Sắp xếp: Đánh giá cao</option>
+                <option value="duration">Sắp xếp: Số ngày ít nhất</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="Kiểu hiển thị">
+                <button type="button" class="icon-btn" data-view="list" aria-label="Xem dạng danh sách" aria-pressed="true"></button>
+                <button type="button" class="icon-btn" data-view="grid" aria-label="Xem dạng lưới" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+          <div id="tour-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/tours.js"></script>
+</body>
+</html>
